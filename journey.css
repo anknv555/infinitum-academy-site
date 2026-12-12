@@ -1,0 +1,197 @@
+.has-journey {
+  --journey-rule: #dcdfe3;
+  --journey-space: clamp(46px, 7vw, 112px);
+}
+.has-journey main > .chapter {
+  padding: 0;
+  background: #fff;
+  border: 0;
+}
+.journey-shot {
+  --travel: .5;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(490px, 78svh, 860px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  border-block: 1px solid var(--journey-rule);
+}
+.journey-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(100deg, transparent 5%, #fff2 30%, white 58%),
+    linear-gradient(0deg, transparent, white 15%, white 87%, transparent);
+  mask-composite: intersect;
+}
+.journey-opening {
+  position: relative;
+  width: min(100%, 1700px);
+  margin-inline: auto;
+  padding: 65px var(--pad);
+  pointer-events: none;
+}
+.has-journey .journey-opening h2 {
+  position: static;
+  max-width: 12ch;
+  margin: 0 0 28px;
+  font-size: clamp(53px, 7.55vw, 130px);
+  line-height: .94;
+  text-wrap: initial;
+  animation: none;
+}
+.has-journey .journey-opening h2 em {
+  display: block;
+  color: var(--r);
+}
+.has-journey #docs .journey-opening h2 {font-size: clamp(42px, 5.9vw, 102px); max-width: 15ch;}
+.journey-opening .eyeline {margin-bottom: 25px;}
+.journey-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding-block: 8px;
+  font-weight: 760;
+  pointer-events: auto;
+  border-bottom: 1px solid var(--r);
+  transition: color 180ms;
+}
+.journey-read::before {
+  width: 8px;
+  height: 8px;
+  background: var(--r);
+  border-radius: 50%;
+  content: "";
+  transition: transform .3s;
+}
+.journey-read:hover {color: var(--r);}
+.journey-read:hover::before {transform: scale(1.5);}
+.journey-frame {
+  position: absolute;
+  inset: 25px var(--pad);
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(var(--r),var(--r)) top right / 15px 1px,
+    linear-gradient(var(--r),var(--r)) top right / 1px 15px,
+    linear-gradient(var(--journey-rule),var(--journey-rule)) bottom left / 15px 1px,
+    linear-gradient(var(--journey-rule),var(--journey-rule)) bottom left / 1px 15px;
+  background-repeat: no-repeat;
+}
+.has-journey .journey-content {padding-block: var(--journey-space);}
+.has-journey .about .journey-content {
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: clamp(25px, 4vw, 65px);
+}
+.has-journey .about .film {grid-column: 2; grid-row: 1;}
+.has-journey .about .film span {
+  background: linear-gradient(0deg, #3e414899, transparent 50%);
+  justify-content: start;
+  align-content: end;
+  padding: clamp(14px, 3vw, 38px);
+}
+.has-journey .about .film img {object-position: center;}
+.has-journey .course-stage {min-height: clamp(390px, 47vw, 660px);}
+.has-journey .course-stage, .has-journey .film, .has-journey .person img {
+  border-radius: 2px 44px 2px 2px;
+}
+.has-journey .course-trigger {font-size: clamp(28px, 3.4vw, 52px);}
+.has-journey .portraits {gap: clamp(14px, 2.5vw, 38px);}
+.has-journey .person img {aspect-ratio: .9;}
+.has-journey .benefits {gap: clamp(12px, 2vw, 34px); border: 0;}
+.has-journey .benefits article {border-top: 2px solid var(--journey-rule);}
+.has-journey .benefits article:hover {border-color: var(--r);}
+.has-journey .learn .journey-content {display: block; max-width: 1080px;}
+.has-journey .reviews .journey-content {max-width: 1220px;}
+.has-journey .quotes {border-top-color: var(--journey-rule);}
+.has-journey .quotes blockquote {font-size: clamp(18px, 2.1vw, 30px);}
+.has-journey .quotes figcaption {color: #595f67;}
+.has-journey .documents summary:hover, .has-journey .steps summary:hover {color: var(--r);}
+.has-journey .search input {border-radius: 0; border-color: var(--journey-rule);}
+.has-journey footer {padding-bottom: clamp(45px, 6vw, 76px); border-top: 1px solid var(--journey-rule);}
+.journey-rail {
+  position: fixed;
+  z-index: 6;
+  inset: auto var(--pad) 18px auto;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 3px 11px 3px 15px;
+  gap: 15px;
+  border: 1px solid var(--journey-rule);
+  border-radius: 32px;
+  background: #fffffff2;
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .25s, transform .25s, visibility .25s;
+}
+.journey-rail.journey-visible {opacity: 1; visibility: visible; transform: none;}
+.journey-current {font-size: 13px; font-weight: 800;}
+.journey-stops {display: flex; align-items: center;}
+.journey-stop {display: grid; width: 20px; height: 32px; place-items: center;}
+.journey-stop::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid #818891;
+  border-radius: 50%;
+  transition: width .25s, height .25s, border-color .25s, background .25s;
+}
+.journey-stop:hover::after {border-color: var(--r);}
+.journey-stop[aria-current]::after {width: 9px; height: 9px; border-color: var(--r); background: var(--r);}
+.has-journey #map[open] {
+  background: white;
+  background-image: repeating-radial-gradient(ellipse at 105% 95%, transparent 0 26px, #e1182b20 27px 28px, transparent 29px 47px);
+}
+.has-journey #map nav {gap: 5px 5vw;}
+.has-journey #map nav a {background: #ffffffdc;}
+.has-journey main > section:focus {outline: none;}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .journey-opening {
+    transform: translateY(calc((.5 - var(--travel)) * 64px));
+  }
+  html:not(.still) .journey-frame {
+    transform: translateY(calc((var(--travel) - .5) * 25px));
+  }
+  ::view-transition-old(root) {animation: journey-depart .49s cubic-bezier(.65,0,.3,1) both;}
+  ::view-transition-new(root) {animation: journey-arrive .55s cubic-bezier(.65,0,.2,1) both;}
+  @keyframes journey-depart {
+    to {opacity: 0; transform: scale(1.09) translateX(-2vw);}
+  }
+  @keyframes journey-arrive {
+    from {clip-path: inset(0 0 0 100%); transform: scale(1.045);}
+    to {clip-path: inset(0); transform: none;}
+  }
+}
+@media (min-width: 1000px) {
+  :is(.about, .news) .journey-opening {padding-left: 52%;}
+  :is(.about, .news) .journey-opening h2 {font-size: clamp(56px, 6.6vw, 110px);}
+  :is(.about, .news) .journey-canvas {
+    mask-image: linear-gradient(90deg, white 40%, #fff3 59%, transparent 72%),
+      linear-gradient(0deg, transparent, white 15%, white 87%, transparent);
+  }
+}
+@media (max-width: 850px) {
+  .has-journey .about .journey-content {grid-template-columns: 1fr;}
+  .has-journey .about .film {grid-column: auto; grid-row: auto;}
+}
+@media (max-width: 679px) {
+  .journey-shot {min-height: clamp(415px, 76svh, 650px); align-items: end;}
+  .journey-opening {padding-block: 60px 40px;}
+  .journey-canvas {
+    mask-image: linear-gradient(0deg, transparent 11%, #fff5 28%, white 48%, white 88%, transparent);
+  }
+  .has-journey .journey-opening h2 {font-size: clamp(48px, 11vw, 75px); margin-bottom: 15px;}
+  .has-journey #docs .journey-opening h2 {font-size: clamp(39px, 9vw, 57px);}
+  .journey-current {display: none;}
+  .journey-rail {inset: auto 12px 10px auto; padding-inline: 5px;}
+  .journey-stop {width: 26px; height: 34px;}
+  .has-journey footer {padding-bottom: 70px;}
+}
